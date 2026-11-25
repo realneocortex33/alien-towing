@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /relay/
+Disallow: /functions/
+Sitemap: https://alientowingservices.com/sitemap.xml
