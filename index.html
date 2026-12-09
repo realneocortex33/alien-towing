@@ -271,6 +271,17 @@
         /* sticky emergency call bar (mobile only) */
         .sticky-call{position:fixed;left:14px;right:14px;bottom:14px;z-index:150;display:none;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1.05rem;padding:16px;border-radius:100px;box-shadow:0 10px 34px rgba(0,0,0,.35)}
         .sticky-call:active{transform:scale(.98)}
+        .call-lines{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+        .call-line{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:100px;border:1.5px solid var(--accent);color:var(--text);font-size:.9rem;transition:all .2s}
+        .call-line:hover{background:var(--accent-bg)}
+        .call-line .cl-lang{font-weight:700;color:var(--accent-text)}
+        .call-line .cl-num{font-weight:600}
+        .cta-lines{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+        .sticky-call{gap:0;padding:0;overflow:hidden}
+        .sticky-call a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px;color:var(--on-accent);line-height:1.2;min-height:56px}
+        .sticky-call a+a{border-left:1.5px solid rgba(0,0,0,.25)}
+        .sticky-call .sc-lang{font-size:.78rem;font-weight:700;opacity:.85}
+        .sticky-call .sc-num{font-size:1rem;font-weight:800}
 
         .fade-up{opacity:0;transform:translateY(20px);transition:all .5s ease-out}
         .fade-up.visible{opacity:1;transform:translateY(0)}
@@ -353,7 +364,7 @@
             <div class="nav-actions">
                 <button type="button" class="nav-btn" id="langToggle" title="Español / English" aria-label="Español / English" onclick="toggleLang()">ES</button>
                 <button type="button" class="nav-btn" id="themeToggle" title="Dark / Light" aria-label="Dark / Light" onclick="toggleTheme()">🌙</button>
-                <a href="tel:+17046051318" class="nav-phone" data-phone-link aria-label="Call (704) 605-1318"><span aria-hidden="true">📞</span> <span class="txt" data-phone>(704) 605-1318</span></a>
+                <a href="tel:+17046063696" class="nav-phone" data-phone-link aria-label="Call (704) 606-3696"><span aria-hidden="true">📞</span> <span class="txt" data-phone>(704) 606-3696</span></a>
                 <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
                     <span></span><span></span><span></span>
                 </button>
@@ -386,8 +397,12 @@
                 <h1><span data-i18n="hero_h1a">Towing that's</span><br><span class="accent" data-i18n="hero_h1b">literally out of this world</span>&nbsp;<span class="h1-ufo" aria-hidden="true">🛸</span></h1>
                 <p data-i18n="hero_p">Broken down? Stranded? One call and we're there in 1-5 minutes. Real person, real truck, right now.</p>
                 <div class="hero-actions">
-                    <a href="tel:+17046051318" class="btn btn-call" data-phone-link>📞 <span data-i18n="hero_call">Call Now</span> — <span data-phone>(704) 605-1318</span></a>
+                    <a href="tel:+17046063696" class="btn btn-call" data-phone-link>📞 <span data-i18n="hero_call">Call Now</span> — <span data-phone>(704) 606-3696</span></a>
                     <a href="#booking" class="btn btn-outline" data-i18n="hero_services">Book Online ↓</a>
+                </div>
+                <div class="call-lines" aria-label="Phone lines">
+                    <a href="tel:+17046063696" class="call-line"><span class="cl-lang">Español</span><span class="cl-num">(704) 606-3696</span></a>
+                    <a href="tel:+17046051318" class="call-line"><span class="cl-lang">English</span><span class="cl-num">(704) 605-1318</span></a>
                 </div>
                 <div class="hero-stats">
                     <div class="hero-stat"><h3>1-5</h3><p data-i18n="hero_s1">Min response</p></div>
@@ -548,10 +563,10 @@
     <section class="cta-section">
         <h2 data-i18n="cta_t">Need a tow right now?</h2>
         <p data-i18n="cta_p">We're standing by. Call and we'll have a truck on the way before you hang up.</p>
-        <a href="tel:+17046051318" class="btn" data-phone-link>📞 <span data-phone>(704) 605-1318</span></a>
+        <div class="cta-lines"><a href="tel:+17046063696" class="btn">📞 Español — (704) 606-3696</a><a href="tel:+17046051318" class="btn">📞 English — (704) 605-1318</a></div>
     </section>
 
-    <a href="tel:+17046051318" class="sticky-call" data-phone-link>📞 <span data-i18n="sticky_call">Call Now</span> — <span data-phone>(704) 605-1318</span></a>
+    <div class="sticky-call"><a href="tel:+17046063696"><span class="sc-lang">📞 Español</span><span class="sc-num">(704) 606-3696</span></a><a href="tel:+17046051318"><span class="sc-lang">📞 English</span><span class="sc-num">(704) 605-1318</span></a></div>
 
     <footer>
         <div class="container">
@@ -571,7 +586,7 @@
     <script>
         /* ============ DATA ============ */
         const PHONES = {
-            en:{display:'(704) 605-1318', tel:'+17046051318'},
+            en:{display:'(704) 606-3696', tel:'+17046063696'},
             es:{display:'(704) 606-3696', tel:'+17046063696'}
         };
         const VEHICLES = [
@@ -845,7 +860,6 @@
         document.getElementById('dismissModal').addEventListener('click',()=>{
             document.getElementById('leadModal').classList.remove('active');
         });
-        setTimeout(()=>{document.getElementById('leadModal').classList.add('active')},300);
         document.getElementById('bookingForm').addEventListener('submit',function(e){
             e.preventDefault();const d=Object.fromEntries(new FormData(this));
             console.log('Booking:',d);
