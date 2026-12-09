@@ -350,6 +350,49 @@
             *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
             .testimonial-wrap{overflow-x:auto}
         }
+
+        /* ===== MAKEOVER 2026-12: boxy, sharp, modern. Same content. ===== */
+        /* 1. Square geometry everywhere (circles stay only for dots) */
+        .btn,.nav-phone,.sticky-call,.lead-modal-box,.lead-modal input,.service-card,.service-card .tag,.fleet-card,.vehicle-card,.testimonial,.booking-form,.booking-form input,.booking-form select,.booking-form textarea,.map-embed,#serviceMap,.areas-grid button,.part-card,.hero-visual img,.call-2,.cta-lines .btn,input,select,textarea{border-radius:4px!important}
+        .nav-btn{border-radius:4px!important}
+        [class*="card"],[class*="-box"],[class*="booking"],[class*="testimonial"]>div,.why-list li,.areas-grid>*{border-radius:4px!important}
+        .hero-ticker{border-radius:2px!important;box-shadow:none!important}
+        .sticky-call{border-radius:6px!important;left:10px;right:10px;bottom:10px}
+        [class*="card"] img{border-radius:2px}
+        /* 2. Type: tighter, heavier headlines like product launch pages */
+        .section-title{font-weight:700;letter-spacing:-.04em;line-height:1.02;font-size:clamp(2.2rem,1.4rem + 3.6vw,4rem)}
+        .section-label{letter-spacing:.24em;color:var(--accent-text)}
+        .hero-stats{border-top:1px solid var(--border-2)}
+        .hero-stats strong,.hero-stats .num,.hero-stats div>div:first-child{letter-spacing:-.04em}
+        /* 3. Buttons: solid blocks with a crisp edge */
+        .btn{letter-spacing:-.01em;transition:transform .15s ease,background .2s,border-color .2s}
+        .btn:active{transform:translateY(1px)}
+        .call-2{padding:14px 26px!important;min-width:200px}
+        .call-2 + .call-2{background:transparent!important;color:var(--text)!important;border:1px solid var(--border-2)!important}
+        .call-2 + .call-2:hover{border-color:var(--text)!important}
+        /* 4. Cards: hairline frames, no soft shadows */
+        .service-card:hover,.fleet-card:hover,.vehicle-card:hover{box-shadow:none!important;border-color:var(--text)!important}
+        /* 5. Hero: precision grid + tractor beam behind the logo (the one moment) */
+        .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+          background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+          background-size:64px 64px;opacity:.45;
+          -webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 45%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 70% 45%,#000 0%,transparent 75%)}
+        .hero .container{position:relative;z-index:1}
+        .hero-visual{isolation:isolate}
+        .beam{position:absolute;left:50%;top:-30%;width:70%;height:120%;transform:translateX(-50%);z-index:-1;pointer-events:none;
+          background:linear-gradient(180deg,rgba(48,209,88,.0) 0%,rgba(48,209,88,.22) 55%,rgba(48,209,88,.05) 100%);
+          clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(18px);opacity:0}
+        [data-theme="light"] .beam{background:linear-gradient(180deg,rgba(35,122,67,0) 0%,rgba(35,122,67,.16) 55%,rgba(35,122,67,.03) 100%)}
+        /* page-load sequence: beam switches on, logo rises into it, ticker and buttons follow */
+        @keyframes beamOn{0%{opacity:0;transform:translateX(-50%) scaleY(.2)}60%{opacity:1}100%{opacity:1;transform:translateX(-50%) scaleY(1)}}
+        @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+        @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+        .beam{animation:beamOn 1.1s cubic-bezier(.2,.8,.2,1) .15s forwards;transform-origin:top center}
+        .hero-visual img.hero-logo{animation:rise .9s cubic-bezier(.2,.8,.2,1) .35s both}
+        .hero-ticker{animation:wipe .7s cubic-bezier(.7,0,.2,1) .2s both}
+        .hero-actions{animation:rise .7s cubic-bezier(.2,.8,.2,1) .55s both}
+        .hero-stats{animation:rise .7s cubic-bezier(.2,.8,.2,1) .7s both}
+        @media (prefers-reduced-motion:reduce){.beam{animation:none;opacity:1;transform:translateX(-50%)}.hero-visual img.hero-logo,.hero-ticker,.hero-actions,.hero-stats{animation:none}}
     </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutomotiveBusiness", "additionalType": "https://en.wikipedia.org/wiki/Tow_truck", "name": "Alien Towing Services", "url": "https://alientowingservices.com/", "logo": "https://alientowingservices.com/assets/logo.png", "image": "https://alientowingservices.com/assets/truck-ram2500.jpg", "telephone": "+1-704-605-1318", "slogan": "We show up when it matters most", "knowsLanguage": ["en", "es"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}], "areaServed": [{"@type": "City", "name": "Charlotte, NC"}, {"@type": "City", "name": "Matthews, NC"}, {"@type": "City", "name": "Waxhaw, NC"}, {"@type": "City", "name": "Pineville, NC"}, {"@type": "City", "name": "Mint Hill, NC"}, {"@type": "City", "name": "Monroe, NC"}, {"@type": "City", "name": "Concord, NC"}, {"@type": "City", "name": "Huntersville, NC"}, {"@type": "City", "name": "Indian Trail, NC"}], "address": {"@type": "PostalAddress", "addressLocality": "Charlotte", "addressRegion": "NC", "addressCountry": "US"}, "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Emergency towing (flatbed)"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Lockouts"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Flat tire changes"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Jump starts"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "24/7 roadside help"}}], "@id": "https://alientowingservices.com/#business"}</script>
 </head>
@@ -415,6 +458,7 @@
                 </div>
             </div>
             <div class="hero-visual">
+                <div class="beam" aria-hidden="true"></div>
                 <img src="assets/alien-logo-hero.webp" alt="Alien Towing Services logo" class="hero-logo" width="750" height="755" loading="eager" fetchpriority="high">
             </div>
         </div>
