@@ -132,6 +132,10 @@
         .swag-strip .inner{display:inline-block;animation:scrollx 30s linear infinite}
         .swag-strip span{margin:0 24px;font-size:.78rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;display:inline-flex;align-items:center;gap:24px}
         .swag-strip .g{color:var(--accent)}
+        .hero-content{min-width:0}
+        .hero-strip{border-radius:12px;margin:4px 0 22px;padding:16px 0;width:0;min-width:100%;contain:paint}
+        .hero-strip span{font-size:.95rem}
+        .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
         @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
         /* BOOK — first section (right below hero) */
@@ -393,7 +397,12 @@
         <div class="container">
             <div class="hero-content">
                 <div class="hero-badge"><span class="dot"></span><span data-i18n="hero_badge">24/7 Emergency Towing — Charlotte NC</span></div>
-                <h1><span data-i18n="hero_h1a">Towing that's</span><br><span class="accent" data-i18n="hero_h1b">literally out of this world</span>&nbsp;<span class="h1-ufo" aria-hidden="true">🛸</span></h1>
+                <h1 class="sr-only">Alien Towing — 24/7 towing in Charlotte, NC</h1>
+                <div class="swag-strip hero-strip" aria-hidden="true">
+                <div class="inner">
+                    <span>Fast <span class="g">·</span> Fair <span class="g">·</span> 24/7 <span class="g">·</span> Out of this world <span class="g">·</span> We buy junk cars <span class="g">·</span> Fast <span class="g">·</span> Fair <span class="g">·</span> 24/7 <span class="g">·</span> Out of this world <span class="g">·</span> We buy junk cars <span class="g">·</span></span>
+                </div>
+    </div>
                 <p data-i18n="hero_p">Broken down? Stranded? One call and we're there in 1-5 minutes. Real person, real truck, right now.</p>
                 <div class="hero-actions">
                     <a href="tel:+17046063696" class="btn btn-call call-2"><span class="c2-lang">📞 Español</span><span class="c2-num">(704) 606-3696</span></a>
@@ -413,11 +422,6 @@
         </div>
     </section>
 
-    <div class="swag-strip">
-        <div class="inner">
-            <span>Fast <span class="g">·</span> Fair <span class="g">·</span> 24/7 <span class="g">·</span> Out of this world <span class="g">·</span> We buy junk cars <span class="g">·</span> Fast <span class="g">·</span> Fair <span class="g">·</span> 24/7 <span class="g">·</span> Out of this world <span class="g">·</span> We buy junk cars <span class="g">·</span></span>
-        </div>
-    </div>
 
     <!-- 1. BOOK — first thing you see when you swipe down -->
     <section class="section" id="booking">
