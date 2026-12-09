@@ -133,8 +133,13 @@
         .swag-strip span{margin:0 24px;font-size:.78rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;display:inline-flex;align-items:center;gap:24px}
         .swag-strip .g{color:var(--accent)}
         .hero-content{min-width:0}
-        .hero-strip{border-radius:12px;margin:4px 0 22px;padding:16px 0;width:0;min-width:100%;contain:paint}
-        .hero-strip span{font-size:.95rem}
+        .hero-ticker{display:flex;width:0;min-width:100%;max-width:560px;gap:12px;padding:10px 16px;overflow:hidden}
+        .hero-ticker .dot{flex:0 0 8px}
+        .tk-view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+        .tk-inner{display:inline-flex;white-space:nowrap;animation:scrollx 24s linear infinite}
+        .tk-set{display:inline-flex;align-items:center;gap:16px;padding-right:16px;text-transform:uppercase;letter-spacing:2px;font-weight:600;font-size:.78rem;color:var(--text)}
+        .tk-set .g{color:var(--accent)}
+        @media (prefers-reduced-motion:reduce){.tk-inner{animation:none}}
         .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
         @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
@@ -396,13 +401,8 @@
     <section class="hero">
         <div class="container">
             <div class="hero-content">
-                <div class="hero-badge"><span class="dot"></span><span data-i18n="hero_badge">24/7 Emergency Towing — Charlotte NC</span></div>
+                <div class="hero-badge hero-ticker"><span class="dot"></span><div class="tk-view"><div class="tk-inner"><span class="tk-set"><span data-i18n="tk1">24/7 Emergency Towing — Charlotte NC</span><span class="g">·</span> <span data-i18n="tk2">Fast</span><span class="g">·</span> <span data-i18n="tk3">Fair</span><span class="g">·</span> <span data-i18n="tk4">Out of this world</span><span class="g">·</span> <span data-i18n="tk5">We buy junk cars</span><span class="g">·</span></span><span class="tk-set" aria-hidden="true"><span data-i18n="tk1">24/7 Emergency Towing — Charlotte NC</span><span class="g">·</span> <span data-i18n="tk2">Fast</span><span class="g">·</span> <span data-i18n="tk3">Fair</span><span class="g">·</span> <span data-i18n="tk4">Out of this world</span><span class="g">·</span> <span data-i18n="tk5">We buy junk cars</span><span class="g">·</span></span></div></div></div>
                 <h1 class="sr-only">Alien Towing — 24/7 towing in Charlotte, NC</h1>
-                <div class="swag-strip hero-strip" aria-hidden="true">
-                <div class="inner">
-                    <span>Fast <span class="g">·</span> Fair <span class="g">·</span> 24/7 <span class="g">·</span> Out of this world <span class="g">·</span> We buy junk cars <span class="g">·</span> Fast <span class="g">·</span> Fair <span class="g">·</span> 24/7 <span class="g">·</span> Out of this world <span class="g">·</span> We buy junk cars <span class="g">·</span></span>
-                </div>
-    </div>
                 <p data-i18n="hero_p">Broken down? Stranded? One call and we're there in 1-5 minutes. Real person, real truck, right now.</p>
                 <div class="hero-actions">
                     <a href="tel:+17046063696" class="btn btn-call call-2"><span class="c2-lang">📞 Español</span><span class="c2-num">(704) 606-3696</span></a>
@@ -644,7 +644,7 @@
                 lbl_inv:'Inventory',t_inv:'Cars & trucks for sale',s_inv:'We buy, sell, and trade. Every vehicle inspected and ready to drive.',
                 lbl_parts:'Parts',t_parts:'Find the part you need',s_parts:'New, used, and OEM parts for most makes and models.',ph_search:'Search parts…',btn_search:'Search',
                 cta_t:'Need a tow right now?',cta_p:"We're standing by. Call and we'll have a truck on the way before you hang up.",
-                sticky_call:'Call Now',
+                sticky_call:'Call Now',tk1:'24/7 Emergency Towing — Charlotte NC',tk2:'Fast',tk3:'Fair',tk4:'Out of this world',tk5:'We buy junk cars',
                 ft_city:'Charlotte, NC',ft_line:'Licensed · Insured · 24/7 Emergency Service',
                 avail:'Available',sold:'Sold',inquire:'Inquire',view_similar:'Sold — View Similar',no_parts:'No parts found. Try a different search or',call_us:'call us',
             },
@@ -671,7 +671,7 @@
                 lbl_inv:'Inventario',t_inv:'Carros y camiones en venta',s_inv:'Compramos, vendemos e intercambiamos. Cada vehículo inspeccionado y listo para manejar.',
                 lbl_parts:'Repuestos',t_parts:'Encuentra el repuesto que necesitas',s_parts:'Repuestos nuevos, usados y de fábrica para la mayoría de marcas y modelos.',ph_search:'Buscar repuestos…',btn_search:'Buscar',
                 cta_t:'¿Necesitas remolque ahora?',cta_p:'Estamos listos. Llama y tendremos un camión en camino antes de que cuelgues.',
-                sticky_call:'Llama Ahora',
+                sticky_call:'Llama Ahora',tk1:'Grúa de emergencia 24/7 — Charlotte NC',tk2:'Rápido',tk3:'Justo',tk4:'De otro mundo',tk5:'Compramos carros chatarra',
                 ft_city:'Charlotte, NC',ft_line:'Licencia · Seguro · Servicio de Emergencia 24/7',
                 avail:'Disponible',sold:'Vendido',inquire:'Preguntar',view_similar:'Vendido — Ver Similar',no_parts:'No se encontraron repuestos. Intenta otra búsqueda o',call_us:'llámanos',
             }
