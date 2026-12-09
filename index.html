@@ -124,6 +124,7 @@
         .hero-stat p{font-size:.8rem;color:var(--text-3);margin:0}
         .hero-visual{flex:1;max-width:540px;position:relative}
         .hero-visual img{width:100%;height:auto;border-radius:16px;object-fit:cover;box-shadow:0 24px 70px var(--shadow)}
+        .hero-visual img.hero-logo{border-radius:0;box-shadow:none;object-fit:contain;max-width:480px;display:block;margin:0 auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
         .ufo-float{position:absolute;top:-24px;right:-18px;font-size:2.4rem;animation:floaty 4s ease-in-out infinite;filter:drop-shadow(0 6px 16px var(--shadow))}
         @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
 
@@ -407,7 +408,7 @@
             </div>
             <div class="hero-visual">
                 <div class="ufo-float" aria-hidden="true">🛸</div>
-                <img src="assets/truck-ram2500.jpg" alt="Alien Towing RAM 2500 tow truck" width="1554" height="1012" loading="eager" fetchpriority="high">
+                <img src="assets/alien-logo-hero.webp" alt="Alien Towing Services logo" class="hero-logo" width="750" height="755" loading="eager" fetchpriority="high">
             </div>
         </div>
     </section>
